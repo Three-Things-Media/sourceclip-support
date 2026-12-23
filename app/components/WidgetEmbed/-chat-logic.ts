@@ -133,7 +133,7 @@ export function exceedsUploadLimit(size: number): boolean {
   return size > MAX_UPLOAD_MB * 1024 * 1024
 }
 
-export type SendVerdict = 'empty' | 'tooMany' | 'ok'
+type SendVerdict = 'empty' | 'tooMany' | 'ok'
 
 export function sendVerdict(text: string, attachmentCount: number, blocked: boolean): SendVerdict {
   if ((!text && !attachmentCount) || blocked) return 'empty'

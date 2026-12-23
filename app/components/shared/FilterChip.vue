@@ -2,35 +2,23 @@
 // Three-segment filter chip: field | operator | value(s) | ×
 // The `single` kind has no operator segment.
 
-import { extraValueCount, type FilterValueOption, filterValueLabel, isStaleFilter } from '~/lib/filter-values'
+import {
+  extraValueCount,
+  type FilterValueEvents,
+  type FilterValueProps,
+  filterValueLabel,
+  isStaleFilter,
+} from '~/lib/filter-values'
 
-const props = withDefaults(
-  defineProps<{
-    label: string
-    icon: string
-    kind: 'enum' | 'date' | 'single'
-    op: string
-    values?: string[]
-    from?: string
-    to?: string
-    options?: FilterValueOption[]
-    searchable?: boolean
-  }>(),
-  {
-    values: () => [],
-    options: () => [],
-    from: undefined,
-    to: undefined,
-    searchable: false,
-  },
-)
+const props = withDefaults(defineProps<{ label: string; icon: string } & FilterValueProps>(), {
+  values: () => [],
+  options: () => [],
+  from: undefined,
+  to: undefined,
+  searchable: false,
+})
 
-const emit = defineEmits<{
-  'update:op': [op: string]
-  'update:values': [values: string[]]
-  'update:range': [range: { from?: string; to?: string }]
-  remove: []
-}>()
+const emit = defineEmits<FilterValueEvents & { remove: [] }>()
 
 const { t } = useI18n()
 

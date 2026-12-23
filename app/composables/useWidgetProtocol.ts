@@ -4,13 +4,7 @@ import { type PageContext, pageContext } from '../../shared/agent/content'
 const PROTOCOL_VERSION = 1
 
 export type WidgetOutboundType =
-  | 'ready'
-  | 'auth-requested'
-  | 'unread'
-  | 'navigate'
-  | 'close-request'
-  | 'page-context-request'
-  | 'resume-state'
+  'ready' | 'auth-requested' | 'unread' | 'navigate' | 'close-request' | 'page-context-request' | 'resume-state'
 
 // A field of a host message payload, which can be any structured-clone value.
 function payloadField(payload: unknown, key: string): unknown {

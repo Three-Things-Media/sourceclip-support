@@ -4,12 +4,12 @@ import { ROADMAP_STATUSES, type RoadmapStatus } from '../../shared/types/post'
 // place, because they live inside a deep useFetch ref and every mutation must
 // stay reactive.
 
-export interface RoadmapEntry {
+interface RoadmapEntry {
   id: string
   createdAt: string
 }
 
-export interface RoadmapColumnData<T extends RoadmapEntry> {
+interface RoadmapColumnData<T extends RoadmapEntry> {
   data: T[]
   total: number
   nextCursor?: string | null
@@ -17,7 +17,7 @@ export interface RoadmapColumnData<T extends RoadmapEntry> {
 
 export type RoadmapBoardData<T extends RoadmapEntry> = Record<RoadmapStatus, RoadmapColumnData<T>>
 
-export type RoadmapRenderItem<T> = { type: 'card' | 'ghost' | 'pending'; key: string; post: T }
+type RoadmapRenderItem<T> = { type: 'card' | 'ghost' | 'pending'; key: string; post: T }
 
 export interface RoadmapGhost<T> {
   status: RoadmapStatus

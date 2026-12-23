@@ -5,6 +5,19 @@ import type { CursorPaginatedList } from '../../../shared/types/pagination'
 
 type MergedPost = NonNullable<CommentItem['mergedPost']>
 
+export interface CommentEvents {
+  reply: [commentId: string]
+  like: [commentId: string]
+  replySubmit: [content: string]
+  replyCancel: []
+  edit: [commentId: string]
+  editSubmit: [commentId: string, content: string]
+  editCancel: []
+  delete: [commentId: string]
+  loadMoreChildren: [parentId: string]
+  unmerge: [postId: string]
+}
+
 /** Classes and icon sizes for a top-level comment or a nested reply. */
 export function commentSizing(nested: boolean) {
   return nested

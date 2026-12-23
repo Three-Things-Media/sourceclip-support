@@ -4,7 +4,7 @@ type S3Env = Partial<
   Record<'S3_ACCESS_KEY_ID' | 'S3_SECRET_ACCESS_KEY' | 'S3_BUCKET' | 'S3_ENDPOINT' | 'S3_REGION', string>
 >
 
-export interface S3Config {
+interface S3Config {
   driver: {
     accessKeyId: string
     secretAccessKey: string

@@ -1,14 +1,10 @@
 <script setup lang="ts">
 import InboxCustomerDetails from '#layers/feedlog/app/components/inbox/CustomerDetails.vue'
 import type { InboxDetail } from '#layers/feedlog/shared/inbox/types'
+import type { InboxDetailsControls, InboxDetailsEvents } from './-details-types'
 
-defineProps<{
-  detail: InboxDetail | null
-  feedbacks: { id: string; slug: string; title: string; status: string }[]
-  busy: boolean
-  hasMore: boolean
-}>()
-const emit = defineEmits<{ priority: [value: string]; feedback: [slug: string]; more: [] }>()
+defineProps<{ detail: InboxDetail | null } & InboxDetailsControls>()
+const emit = defineEmits<InboxDetailsEvents>()
 const open = defineModel<boolean>('open', { required: true })
 const { t } = useI18n()
 

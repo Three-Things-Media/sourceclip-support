@@ -10,6 +10,12 @@ changes; patch versions (`0.x.y`) will not.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-23
+
+### Security
+
+- Pin local and Docker installs to pnpm 12.30.1 for GHSA-jg5c-8mvg-5wph (SCS-1).
+
 ## [0.1.0] - 2026-04-27
 
 Initial public release.
@@ -24,4 +30,5 @@ Initial public release.
 - Three deploy targets: Cloudflare Workers, Vercel, Docker (multi-arch).
 
 [Unreleased]: https://github.com/linkcraftstudio/feedlog/compare/v0.1.0...HEAD
+[0.5.1]: https://github.com/Three-Things-Media/sourceclip-support/releases/tag/v0.5.1
 [0.1.0]: https://github.com/linkcraftstudio/feedlog/releases/tag/v0.1.0

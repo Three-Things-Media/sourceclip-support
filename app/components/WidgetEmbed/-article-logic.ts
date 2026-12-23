@@ -1,7 +1,7 @@
 // Link rules for WidgetEmbedArticle. The leading dash keeps Nuxt from
 // registering this module as a component (ignorePrefix).
 
-export type ArticleLinkTarget = { kind: 'article'; slug: string } | { kind: 'external' } | { kind: 'other' }
+type ArticleLinkTarget = { kind: 'article'; slug: string } | { kind: 'external' } | { kind: 'other' }
 
 /** A same-origin help article opens inside the widget; other web links open in a new tab. */
 export function articleLinkTarget(href: string, origin: string): ArticleLinkTarget {

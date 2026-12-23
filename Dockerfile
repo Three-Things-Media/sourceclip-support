@@ -6,7 +6,7 @@ FROM --platform=$BUILDPLATFORM node:24-slim AS deps
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable && corepack prepare pnpm@12.4.1 --activate
+RUN corepack enable
 
 WORKDIR /app
 
@@ -20,7 +20,7 @@ FROM --platform=$BUILDPLATFORM node:24-slim AS builder
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable && corepack prepare pnpm@12.4.1 --activate
+RUN corepack enable
 
 WORKDIR /app
 
