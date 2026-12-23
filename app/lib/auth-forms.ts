@@ -1,12 +1,7 @@
 // Pure state and validation for the sign-in modal and the account dialogs.
 
 export type LoginModalState =
-  | 'sign-in'
-  | 'sign-in-email'
-  | 'sign-up-email'
-  | 'verify-email'
-  | 'forgot-password'
-  | 'reset-sent'
+  'sign-in' | 'sign-in-email' | 'sign-up-email' | 'verify-email' | 'forgot-password' | 'reset-sent'
 
 export const PASSWORD_MIN_LENGTH = 8
 

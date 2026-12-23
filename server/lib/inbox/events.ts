@@ -2,9 +2,7 @@ import type { PoolClient } from 'pg'
 import type { DomainEventInput } from '../../utils/domain-events'
 
 export type InboxEvent =
-  | DomainEventInput<'inbox.handoff'>
-  | DomainEventInput<'inbox.staff-replied'>
-  | DomainEventInput<'inbox.closed'>
+  DomainEventInput<'inbox.handoff'> | DomainEventInput<'inbox.staff-replied'> | DomainEventInput<'inbox.closed'>
 const pending = new WeakMap<PoolClient, InboxEvent[]>()
 
 // Request-local notifications are published only after the business commit.
