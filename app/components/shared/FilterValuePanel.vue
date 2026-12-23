@@ -11,16 +11,13 @@ import {
 // Value picker shared by the filter chip and the Filters menu's second level.
 // Renders menu content only — the caller supplies the DropdownMenuContent wrapper.
 
-const props = withDefaults(
-  defineProps<FilterValueProps>(),
-  {
-    values: () => [],
-    options: () => [],
-    from: undefined,
-    to: undefined,
-    searchable: false,
-  },
-)
+const props = withDefaults(defineProps<FilterValueProps>(), {
+  values: () => [],
+  options: () => [],
+  from: undefined,
+  to: undefined,
+  searchable: false,
+})
 
 const emit = defineEmits<FilterValueEvents>()
 

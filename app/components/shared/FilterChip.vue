@@ -10,16 +10,13 @@ import {
   isStaleFilter,
 } from '~/lib/filter-values'
 
-const props = withDefaults(
-  defineProps<{ label: string; icon: string } & FilterValueProps>(),
-  {
-    values: () => [],
-    options: () => [],
-    from: undefined,
-    to: undefined,
-    searchable: false,
-  },
-)
+const props = withDefaults(defineProps<{ label: string; icon: string } & FilterValueProps>(), {
+  values: () => [],
+  options: () => [],
+  from: undefined,
+  to: undefined,
+  searchable: false,
+})
 
 const emit = defineEmits<FilterValueEvents & { remove: [] }>()
 

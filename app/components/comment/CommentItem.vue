@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { buildReplyAuthorMap, type CommentEvents, hasMoreReplies, remainingReplies, replyToName } from './-comment-logic'
+import {
+  buildReplyAuthorMap,
+  type CommentEvents,
+  hasMoreReplies,
+  remainingReplies,
+  replyToName,
+} from './-comment-logic'
 
 defineOptions({ name: 'CommentItem' })
 
