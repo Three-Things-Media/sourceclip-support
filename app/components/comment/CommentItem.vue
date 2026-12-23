@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { buildReplyAuthorMap, hasMoreReplies, remainingReplies, replyToName } from './-comment-logic'
+import { buildReplyAuthorMap, type CommentEvents, hasMoreReplies, remainingReplies, replyToName } from './-comment-logic'
 
 defineOptions({ name: 'CommentItem' })
 
@@ -12,18 +12,7 @@ const props = defineProps<{
   replyAuthorMap?: Map<string, string> // commentId → author name, for @username display
 }>()
 
-const emit = defineEmits<{
-  reply: [commentId: string]
-  like: [commentId: string]
-  replySubmit: [content: string]
-  replyCancel: []
-  edit: [commentId: string]
-  editSubmit: [commentId: string, content: string]
-  editCancel: []
-  delete: [commentId: string]
-  loadMoreChildren: [parentId: string]
-  unmerge: [postId: string]
-}>()
+const emit = defineEmits<CommentEvents>()
 
 const { authorName } = useAuthorDisplay()
 

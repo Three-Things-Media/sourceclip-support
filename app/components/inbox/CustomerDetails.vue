@@ -1,13 +1,9 @@
 <script setup lang="ts">
 import type { InboxCustomer, InboxConversation } from '#layers/feedlog/shared/inbox/types'
-defineProps<{
-  customer: InboxCustomer
-  conversation: InboxConversation
-  feedbacks: { id: string; slug: string; title: string; status: string }[]
-  busy: boolean
-  hasMore: boolean
-}>()
-const emit = defineEmits<{ priority: [value: string]; feedback: [slug: string]; more: [] }>()
+import type { InboxDetailsControls, InboxDetailsEvents } from './-details-types'
+
+defineProps<{ customer: InboxCustomer; conversation: InboxConversation } & InboxDetailsControls>()
+const emit = defineEmits<InboxDetailsEvents>()
 const { t } = useI18n()
 const { authorName } = useAuthorDisplay()
 </script>

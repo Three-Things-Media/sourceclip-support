@@ -3,7 +3,7 @@
 //   - anonymous: not signed in; offer to sign in or register
 //   - match: signed in with matching email; one-click accept
 //   - mismatch: signed in with a different email; offer Switch account
-export type InviteState = 'loading' | 'invalid' | 'anonymous' | 'match' | 'mismatch'
+type InviteState = 'loading' | 'invalid' | 'anonymous' | 'match' | 'mismatch'
 
 export function inviteState(
   loading: boolean,

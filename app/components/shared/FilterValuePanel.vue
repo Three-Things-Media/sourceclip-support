@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
-  type FilterValueOption,
+  type FilterValueEvents,
+  type FilterValueProps,
   filterNeedsSearch,
   quickDateRange,
   toggleFilterValue,
@@ -11,15 +12,7 @@ import {
 // Renders menu content only — the caller supplies the DropdownMenuContent wrapper.
 
 const props = withDefaults(
-  defineProps<{
-    kind: 'enum' | 'date' | 'single'
-    op: string
-    values?: string[]
-    from?: string
-    to?: string
-    options?: FilterValueOption[]
-    searchable?: boolean
-  }>(),
+  defineProps<FilterValueProps>(),
   {
     values: () => [],
     options: () => [],
@@ -29,11 +22,7 @@ const props = withDefaults(
   },
 )
 
-const emit = defineEmits<{
-  'update:op': [op: string]
-  'update:values': [values: string[]]
-  'update:range': [range: { from?: string; to?: string }]
-}>()
+const emit = defineEmits<FilterValueEvents>()
 
 const search = ref('')
 const showSearch = computed(() => filterNeedsSearch(props.searchable, props.options))

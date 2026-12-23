@@ -8,7 +8,23 @@ export interface FilterValueOption {
   image?: string | null
 }
 
-export type FilterKind = 'enum' | 'date' | 'single'
+type FilterKind = 'enum' | 'date' | 'single'
+
+export interface FilterValueProps {
+  kind: FilterKind
+  op: string
+  values?: string[]
+  from?: string
+  to?: string
+  options?: FilterValueOption[]
+  searchable?: boolean
+}
+
+export interface FilterValueEvents {
+  'update:op': [op: string]
+  'update:values': [values: string[]]
+  'update:range': [range: { from?: string; to?: string }]
+}
 
 type Translate = (key: string) => string
 

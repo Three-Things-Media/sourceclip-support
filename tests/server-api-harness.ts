@@ -33,7 +33,7 @@ after(async () => {
   await app.db.$client.end()
 })
 
-export interface TestSession {
+interface TestSession {
   user: { id: string; name: string; email: string; isAnonymous?: boolean; image?: string | null }
   session: { id: string; token: string; ssoOrgId?: string | null }
   orgList: { orgId: string; role: string }[]

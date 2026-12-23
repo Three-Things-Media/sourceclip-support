@@ -8,7 +8,7 @@ export interface WidgetCustomRule {
   enabled: boolean
 }
 
-export interface WidgetBuiltinRule {
+interface WidgetBuiltinRule {
   id: string
   scenario: string
   scenarioZh: string

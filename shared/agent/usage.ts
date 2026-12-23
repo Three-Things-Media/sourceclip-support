@@ -5,7 +5,7 @@ export interface RunTokenUsage {
   reportedSteps: number
 }
 
-export interface RunUsageRecord {
+interface RunUsageRecord {
   id: string
   status: 'running' | 'completed' | 'failed' | 'cancelled'
   usage: RunTokenUsage | null

@@ -2,7 +2,7 @@
 // registering this module as a component (ignorePrefix).
 import type { ChangelogCategory } from '../../../shared/types/changelog'
 
-export interface ChangelogDraft {
+interface ChangelogDraft {
   title: string
   content: string
   categories: ChangelogCategory[]

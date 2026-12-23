@@ -16,7 +16,7 @@ export interface OrgListRow {
   role: string
 }
 
-export interface TenantHosts {
+interface TenantHosts {
   rootDomain: string
   authDomainHost: string
 }

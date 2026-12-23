@@ -165,7 +165,7 @@ export function isScrolledToEnd(element: ScrollBox | null) {
   return !!element && !!element.clientHeight && distanceFromEnd(element) <= 8
 }
 
-export interface CommandGate {
+interface CommandGate {
   hasDetail: boolean
   selected: string | null
   canReply: boolean

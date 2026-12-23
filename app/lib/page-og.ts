@@ -29,14 +29,14 @@ export type OgPage =
       publishedAt?: MaybeRefOrGetter<string | undefined>
     }
 
-export interface PageMeta {
+interface PageMeta {
   title: string
   description: string
   ogType: 'website' | 'article'
   publishedTime?: string
 }
 
-export interface OgContext {
+interface OgContext {
   name: string
   isDefault: boolean
   t: (key: string, params: Record<string, string>) => string

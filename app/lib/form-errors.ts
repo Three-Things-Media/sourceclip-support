@@ -1,8 +1,8 @@
 // Turns the errors that auth calls and $fetch reject with into toast text.
 
-export type Translate = (key: string, params?: Record<string, unknown>) => string
+type Translate = (key: string, params?: Record<string, unknown>) => string
 
-export interface AuthCallError {
+interface AuthCallError {
   code?: string
   message?: string
 }

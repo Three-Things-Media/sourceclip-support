@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { CommentEvents } from '../comment/-comment-logic'
+
 const props = defineProps<{
   comments: CommentItem[]
   loading: boolean
@@ -8,19 +10,7 @@ const props = defineProps<{
   editingId: string | null
   submitting: boolean
 }>()
-const emit = defineEmits<{
-  reply: [commentId: string]
-  like: [commentId: string]
-  replySubmit: [content: string]
-  replyCancel: []
-  edit: [commentId: string]
-  editSubmit: [commentId: string, content: string]
-  editCancel: []
-  delete: [commentId: string]
-  loadMoreChildren: [parentId: string]
-  unmerge: [postId: string]
-  loadMore: []
-}>()
+const emit = defineEmits<CommentEvents & { loadMore: [] }>()
 
 const showSkeleton = computed(() => props.loading && props.comments.length === 0)
 const listClass = computed(() => (props.loading ? 'opacity-60 pointer-events-none' : ''))

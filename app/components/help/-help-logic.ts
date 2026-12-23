@@ -1,7 +1,7 @@
 // Pure rules for the help components. The leading dash keeps Nuxt from
 // registering this module as a component (ignorePrefix).
 
-export interface ArticleForm {
+interface ArticleForm {
   title: string
   description: string
   content: string
@@ -89,7 +89,7 @@ export function isHiddenFromReaders(
   return status === 'published' && !!collection && !collection.visible
 }
 
-export interface CollectionFormValues<Icon extends string> {
+interface CollectionFormValues<Icon extends string> {
   icon: Icon
   name: string
   description: string
