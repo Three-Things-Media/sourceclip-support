@@ -90,8 +90,8 @@ because the approach doesn't fit the project's direction.
   user-facing strings are in English.
 - **TypeScript**: strict typing. Prefer inferred types at usage sites and
   explicit types at module boundaries.
-- **UI components**: shadcn-vue is installed via CLI, not manually:
-  `pnpm dlx shadcn-vue@latest add <component>`.
+- **UI components**: existing components live under `app/components/ui/`. For
+  new or changed UI, follow the platform Shared UI Policy (see `AGENTS.md`).
 - **Database changes**: run `pnpm generate:migration` after schema edits;
   commit both the schema change and the generated SQL.
 - **No unexplained internal references**: never commit URLs, email addresses,
