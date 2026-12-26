@@ -29,6 +29,14 @@ platform standard. New or changed UI follows the platform Shared UI Policy in
 `@three-things-media/ui-tokens`, shared Vue controls `@three-things-media/ui-vue`).
 The app has not migrated to the shared UI packages.
 
+## Platform Boundaries
+
+Identity and sessions use app-owned Better Auth. The owner approved this
+exception on 2026-12-26 for apps that may be outsourced or sold; see
+`$TTM_PLATFORM_ROOT/docs/service-boundary-contracts.md`. It covers identity and
+sessions only. Do not replace it with shared Accounts unless the owner decides
+otherwise.
+
 ## Development
 
 ```bash
